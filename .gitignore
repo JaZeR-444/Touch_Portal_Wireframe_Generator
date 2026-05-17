@@ -1,4 +1,4 @@
-# Dependencies
+# Node
 node_modules/
 .pnp
 .pnp.js
@@ -6,14 +6,22 @@ node_modules/
 # Build output
 dist/
 dist-ssr/
+out/
+.next/
+build/
 
 # Vite cache
 .vite/
 
-# Local env files
+# Tool caches
+.cache/
+.parcel-cache/
+
+# Local env and secret files (keep example files)
 .env
 .env.local
 .env.*.local
+!.env.example
 
 # Logs
 logs/
@@ -23,7 +31,12 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Editor directories
+# Coverage and test output
+coverage/
+.nyc_output/
+.vitest/
+
+# Editor directories and project files
 .vscode/
 .idea/
 *.suo
@@ -37,5 +50,34 @@ pnpm-debug.log*
 Thumbs.db
 desktop.ini
 
-# Zip files
+# Windows/Office temp files (OneDrive)
+~$*
+
+# Archives and packages
 *.zip
+*.tar.gz
+*.tgz
+
+# Temporary files
+*.tmp
+*.temp
+
+# Certificates and keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Secrets (catch-alls)
+secrets*
+credentials*
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+venv/
+
+# Ignore npm/yarn/pnpm debug files (already above)
+
+# Keep lockfiles and package.json for reproducibility
+# End of .gitignore
