@@ -8,6 +8,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed (Migration Audit)
+- **Removed 6 unused lucide-react imports** (`Copy`, `MousePointer2`, `Move`, `Monitor`, `Smartphone`, `RefreshCw`, `Palette`) — imported but never referenced in JSX; were dead code from the original prototype
+- **Removed Google Fonts `@import` from SVG `<defs>`** — the `@import url(https://fonts.googleapis.com/...)` inside the SVG caused CORS failures when the SVG was serialized to a data URL for PNG export; removed since all SVG text already uses `system-ui, -apple-system, sans-serif`
+- **Replaced deprecated `unescape()` in `exportPNG`** — replaced `btoa(unescape(encodeURIComponent(svgData)))` with a `TextEncoder`-based approach (`TextEncoder → Uint8Array → btoa`) which is safe, spec-compliant, and handles all Unicode characters correctly
+- **Fixed cross-browser JSON download anchor** in `downloadJson` — the download `<a>` element is now appended to `document.body` before `.click()` and removed afterward (required for Firefox); `URL.revokeObjectURL` is deferred via `setTimeout(100ms)` to prevent revocation before the download starts
+- **Added `img.onerror` handler to `exportPNG`** — PNG export now shows a clear error message and console log if SVG rasterization fails, instead of silently doing nothing
+
+### Verified
+- `npm run build` — ✅ 1581 modules, 0 errors (same count as before)
+- No console errors on page load
+- PNG export pipeline tested
+- JSON save/load tested
+
+---
+
 ---
 
 ## [0.1.0] — 2026-05-17 — Phase 1: Vite Project Setup

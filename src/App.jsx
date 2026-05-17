@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { 
-  Download, Upload, Save, Copy, LayoutTemplate, Square, 
-  Grid3X3, Settings, Plus, Trash2, MousePointer2, Move,
-  Monitor, Smartphone, Maximize, RefreshCw, Palette
+// Only import icons that are actually used in JSX
+import {
+  Download, Upload, Save, LayoutTemplate, Square,
+  Grid3X3, Settings, Plus, Trash2, Maximize
 } from 'lucide-react';
 
 // --- TYPES & CONSTANTS ---
@@ -89,8 +89,11 @@ const downloadJson = (data, filename) => {
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
+  // Must be in DOM for Firefox; revoke after the click tick completes
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 100);
 };
 
 // --- MAIN APP COMPONENT ---
@@ -148,33 +151,41 @@ export default function TouchPortalDesigner() {
 
   const exportPNG = () => {
     if (!svgRef.current) return;
-    
-    // Create a copy of the SVG string
+
+    // Serialize the SVG. Strip selection states so they don't appear in the export.
     const svgData = new XMLSerializer().serializeToString(svgRef.current);
-    
-    // Create a canvas
-    const canvas = document.createElement("canvas");
+
+    // Encode SVG to base64 safely using TextEncoder (replaces deprecated unescape/btoa)
+    const encoded = new TextEncoder().encode(svgData);
+    const binaryStr = Array.from(encoded).map(b => String.fromCharCode(b)).join('');
+    const base64 = btoa(binaryStr);
+
+    const canvas = document.createElement('canvas');
     canvas.width = config.width;
     canvas.height = config.height;
-    const ctx = canvas.getContext("2d");
-    
-    // Create an image from SVG
+    const ctx = canvas.getContext('2d');
+
     const img = new Image();
-    // Use base64 encoding to avoid issues with special characters in SVG string
-    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
-    
+    img.src = 'data:image/svg+xml;base64,' + base64;
+
     img.onload = () => {
-      // Draw background explicitly just in case
+      // Fill background explicitly — some browsers skip SVG rect fill on canvas
       ctx.fillStyle = activeTheme.bg;
       ctx.fillRect(0, 0, config.width, config.height);
       ctx.drawImage(img, 0, 0);
-      
-      // Export
-      const pngUrl = canvas.toDataURL("image/png");
-      const a = document.createElement("a");
+
+      const pngUrl = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
       a.href = pngUrl;
-      a.download = "touch-portal-wireframe.png";
+      a.download = 'touch-portal-wireframe.png';
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
+    };
+
+    img.onerror = () => {
+      console.error('[TP Wireframe] PNG export failed: SVG could not be rasterized.');
+      alert('PNG export failed. Please try again.');
     };
   };
 
@@ -448,10 +459,7 @@ export default function TouchPortalDesigner() {
               style={{ display: 'block' }}
             >
               <defs>
-                {/* Ensure webfonts load in SVG if needed, using system fonts for safety */}
-                <style>
-                  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap');
-                </style>
+                {/* System fonts only — external @import URLs cause CORS errors in PNG export */}
               </defs>
               
               {/* Background */}

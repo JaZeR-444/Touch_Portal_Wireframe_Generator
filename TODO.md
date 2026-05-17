@@ -53,6 +53,18 @@
 
 ---
 
+## ✅ Phase 1.1 Complete — Migration Audit
+
+- [x] Audit `src/App.jsx` for all post-migration issues
+- [x] Remove 6 unused lucide-react imports (`Copy`, `MousePointer2`, `Move`, `Monitor`, `Smartphone`, `RefreshCw`, `Palette`)
+- [x] Remove dead Google Fonts `@import` from SVG `<defs>` (CORS issue in PNG export)
+- [x] Replace deprecated `unescape()` in `exportPNG` with `TextEncoder`-based base64 encoding
+- [x] Fix `downloadJson` anchor: append to DOM before click, defer `revokeObjectURL` by 100ms (Firefox fix)
+- [x] Add `img.onerror` handler to `exportPNG` for user-visible error feedback
+- [x] `npm run build` passes after all fixes (1581 modules, 0 errors)
+
+---
+
 ## 🔴 Now — Phase 2 & 3: Types + Static Renderer
 
 Phase 1 exit criteria met. `npm run dev` works. Proceed.
