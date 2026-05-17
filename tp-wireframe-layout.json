@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "name": "Notion Command Center",
+    "description": "15-section command center layout for Touch Portal. 1920x1080 canvas, 15 columns x 7 rows.",
+    "version": "1.0.0",
+    "createdAt": "2026-05-17",
+    "phase": "seed"
+  },
+  "config": {
+    "width": 1920,
+    "height": 1080,
+    "cols": 15,
+    "rows": 7,
+    "margin": 32,
+    "gap": 16,
+    "themeId": "dark",
+    "showGridLines": true
+  },
+  "sections": [
+    {
+      "id": "1",
+      "title": "Capture Inbox",
+      "col": 0,
+      "row": 0,
+      "colSpan": 3,
+      "rowSpan": 2,
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "2",
+      "title": "Today",
+      "col": 3,
+      "row": 0,
+      "colSpan": 4,
+      "rowSpan": 2,
+      "color": "#3b82f6"
+    },
+    {
+      "id": "3",
+      "title": "Tasks",
+      "col": 7,
+      "row": 0,
+      "colSpan": 3,
+      "rowSpan": 2,
+      "color": "#10b981"
+    },
+    {
+      "id": "4",
+      "title": "Projects",
+      "col": 10,
+      "row": 0,
+      "colSpan": 3,
+      "rowSpan": 2,
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "5",
+      "title": "Areas",
+      "col": 13,
+      "row": 0,
+      "colSpan": 2,
+      "rowSpan": 2,
+      "color": "#f59e0b"
+    },
+    {
+      "id": "6",
+      "title": "Resources",
+      "col": 0,
+      "row": 2,
+      "colSpan": 4,
+      "rowSpan": 2,
+      "color": "#14b8a6"
+    },
+    {
+      "id": "7",
+      "title": "Databases",
+      "col": 4,
+      "row": 2,
+      "colSpan": 7,
+      "rowSpan": 2,
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "8",
+      "title": "Templates",
+      "col": 11,
+      "row": 2,
+      "colSpan": 4,
+      "rowSpan": 2,
+      "color": "#eab308"
+    },
+    {
+      "id": "9",
+      "title": "Meetings",
+      "col": 0,
+      "row": 4,
+      "colSpan": 4,
+      "rowSpan": 2,
+      "color": "#ef4444"
+    },
+    {
+      "id": "10",
+      "title": "Content",
+      "col": 4,
+      "row": 4,
+      "colSpan": 4,
+      "rowSpan": 2,
+      "color": "#3b82f6"
+    },
+    {
+      "id": "11",
+      "title": "AI Tools",
+      "col": 8,
+      "row": 4,
+      "colSpan": 3,
+      "rowSpan": 2,
+      "color": "#d946ef"
+    },
+    {
+      "id": "12",
+      "title": "Automations",
+      "col": 11,
+      "row": 4,
+      "colSpan": 4,
+      "rowSpan": 2,
+      "color": "#06b6d4"
+    },
+    {
+      "id": "13",
+      "title": "Archive",
+      "col": 0,
+      "row": 6,
+      "colSpan": 4,
+      "rowSpan": 1,
+      "color": "#64748b"
+    },
+    {
+      "id": "14",
+      "title": "Admin",
+      "col": 4,
+      "row": 6,
+      "colSpan": 4,
+      "rowSpan": 1,
+      "color": "#f43f5e"
+    },
+    {
+      "id": "15",
+      "title": "Search",
+      "col": 8,
+      "row": 6,
+      "colSpan": 7,
+      "rowSpan": 1,
+      "color": "#3b82f6"
+    }
+  ]
+}
